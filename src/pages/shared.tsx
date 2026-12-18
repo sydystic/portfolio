@@ -4,7 +4,7 @@
  * Import what you need in each page file.
  */
 
-import React, { CSSProperties } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 
 // ── Font tokens (use as inline style values) ──────────────────────────────
 export const mono   = "'DM Mono', monospace";
@@ -31,7 +31,7 @@ export const Divider = ({ style }: { style?: CSSProperties }) => (
   }} />
 );
 
-export const SectionLabel = ({ children, style }: { children: React.ReactNode; style?: CSSProperties }) => (
+export const SectionLabel = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <p style={{
     fontFamily: mono,
     fontSize: 10,
@@ -45,7 +45,7 @@ export const SectionLabel = ({ children, style }: { children: React.ReactNode; s
   </p>
 );
 
-export const FooterNote = ({ children, style }: { children: React.ReactNode; style?: CSSProperties }) => (
+export const FooterNote = ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
   <p style={{
     fontFamily: mono,
     fontSize: 10,
@@ -71,23 +71,24 @@ export const StatGrid = ({
   stats: { num: string; desc: string }[];
   style?: CSSProperties;
 }) => (
-  <div style={{
-    display: 'grid',
-    gridTemplateColumns: `repeat(${stats.length}, 1fr)`,
-    border: `0.5px solid var(--border2)`,
-    borderRadius: 8,
-    overflow: 'hidden',
-    ...style,
-  }}>
+  <div
+    className="stat-grid"
+    style={{
+      gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))`,
+      ...style,
+    }}
+  >
     {stats.map(({ num, desc }, i) => (
-      <div key={desc} style={{
-        padding: '16px 12px',
-        textAlign: 'center',
-        borderRight: i < stats.length - 1 ? `0.5px solid var(--border2)` : 'none',
-      }}>
+      <div
+        key={desc}
+        className="stat-cell"
+        style={{
+          borderRight: i < stats.length - 1 ? `0.5px solid var(--border2)` : 'none',
+        }}
+      >
         <span style={{
           fontFamily: serif,
-          fontSize: 22,
+          fontSize: 'clamp(19px, 5vw, 24px)',
           fontStyle: 'italic',
           color: ink,
           display: 'block',
@@ -95,7 +96,7 @@ export const StatGrid = ({
         }}>
           {num}
         </span>
-        <span style={{ fontFamily: mono, fontSize: 10, color: ink3 }}>
+        <span style={{ fontFamily: mono, fontSize: 10, color: ink3, lineHeight: 1.4, display: 'block' }}>
           {desc}
         </span>
       </div>

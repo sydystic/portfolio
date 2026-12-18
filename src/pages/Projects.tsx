@@ -1,4 +1,3 @@
-import React from 'react';
 import { mono, serif, FooterNote } from './shared';
 
 interface Project {
@@ -12,65 +11,73 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    title: 'cloudpilot',
+    description:
+      'cloud workflow platform for people who shouldn\'t need a cloud certification. aws, azure and gcp automations on n8n, with templates, live execution tracking and encrypted credentials.',
+    year: '2026',
+    link: 'https://github.com/sydystic/CloudPilot',
+    status: 'state-level paper winner',
+    stack: 'node.js / express / supabase / n8n',
+  },
+  {
     title: 'flowbuilder',
     description:
-      'ai-powered automation platform that converts plain english into executable n8n workflows. describe what you want automated, get a working workflow.',
+      'describe an automation in plain english, get a working n8n workflow. gemini writes it, groq backs it up, and the json gets checked before anything deploys.',
     year: '2026',
     link: 'https://github.com/sydystic/Flowbuilder-ai',
     status: 'actively building',
-    stack: 'html / google ai / n8n / javascript',
-  },
-  {
-    title: 'cloudpilot',
-    description:
-      'cloud workflow automation platform with email parsing, smart routing, llm-powered actions, and backend automations using n8n.',
-    year: '2026',
-    link: 'https://github.com/sydystic/cloudpilot-dashboard',
-    status: 'actively building',
-    stack: 'next.js / n8n / docker / supabase / llm',
+    stack: 'react / express / supabase / n8n / gemini',
   },
   {
     title: 'markdrop',
     description:
-      'document to markdown converter for ai pipelines. upload pdfs, docx, pptx, xlsx and get clean ai-ready markdown instantly.',
+      'turns pdfs, docx, pptx, xlsx and more into clean markdown for ai pipelines.',
     year: '2026',
     link: 'https://github.com/sydystic/Markdrop',
     status: 'live',
-    stack: 'html / markitdown / python',
+    stack: 'next.js / fastapi / markitdown',
+  },
+  {
+    title: 'auditly',
+    description:
+      'audits a website for seo, performance, accessibility, ux and security, then writes the report you would actually read.',
+    year: '2026',
+    link: 'https://github.com/sydystic/Auditly',
+    status: 'built',
+    stack: 'typescript',
   },
   {
     title: 'resumecraft',
     description:
-      'ai-powered resume builder with ats scoring, live preview, pdf export, and intelligent resume suggestions.',
+      'resume builder with ats scoring, live preview and pdf export.',
     year: '2026',
-    link: 'https://github.com/sydystic/resume-builder-saas',
+    link: 'https://github.com/sydystic/ResumeCraft',
     status: 'live',
-    stack: 'next.js / tailwind / firebase / google apis',
+    stack: 'typescript / firebase / google apis',
   },
   {
     title: 'studyfocus',
     description:
-      'ai study productivity app combining pomodoro sessions, smart task management, spotify integration, ai-generated study breakdowns, and streak analytics.',
+      'pomodoro, smart tasks, spotify, ai study breakdowns and streaks. for people who study in bursts.',
     year: '2026',
     link: 'https://github.com/sydystic/StudyFocus',
     status: 'prototype',
-    stack: 'typescript / firebase / gemini / spotify api',
+    stack: 'typescript / firebase / gemini',
   },
   {
     title: 'synctwin',
     description:
-      'interactive 3d automobile experience experimenting with realtime rendering, motion, and immersive frontend interactions.',
+      'real-time 3d vehicle simulator. realtime rendering, motion and an interface that reacts to what the car is doing.',
     year: '2025',
     link: 'https://github.com/sydystic/SyncTwin',
-    status: 'experimental',
+    status: '1st rank, industrial hackathon',
     stack: 'three.js / react',
   },
 ];
 
 const FOOTER_STATS = [
-  { num: '8+', desc: 'projects shipped' },
-  { num: '2',  desc: 'internships completed' },
-  { num: '1',  desc: 'lead frontend role' },
+  { num: '7',  desc: 'projects' },
+  { num: '1st', desc: 'hackathon rank' },
   { num: '∞',  desc: 'tabs open' },
 ];
 
@@ -83,7 +90,7 @@ const Projects = () => (
   <div>
     <h2 style={{
       fontFamily: serif,
-      fontSize: 30,
+      fontSize: 'clamp(24px, 6vw, 30px)',
       fontWeight: 400,
       fontStyle: 'italic',
       color: 'var(--ink)',
@@ -101,11 +108,11 @@ const Projects = () => (
       marginBottom: 28,
       maxWidth: 580,
     }}>
-      ai systems, automation pipelines, and products. trying to solve real problems.
+      things i've built, roughly newest first. most have a repo you can poke at.
     </p>
 
     {/* socials */}
-    <div style={{ display: 'flex', gap: 18, marginBottom: 42, flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: 12, marginBottom: 'clamp(28px, 6vw, 42px)', flexWrap: 'wrap' }}>
       {SOCIALS.map((social) => (
         <a
           key={social.name}
@@ -120,11 +127,15 @@ const Projects = () => (
             color: 'var(--ink3)',
             textDecoration: 'none',
             border: '0.5px solid var(--border2)',
-            padding: '8px 12px',
+            borderRadius: 4,
+            padding: '8px 14px',
+            minHeight: 36,
+            display: 'inline-flex',
+            alignItems: 'center',
             transition: 'all 0.15s ease',
           }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = '0.6'; }}
-          onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = '1'; }}
+          onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.6'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
         >
           {social.name} ↗
         </a>
@@ -136,15 +147,19 @@ const Projects = () => (
         <div
           key={project.title}
           style={{
-            padding: '24px 0',
+            padding: 'clamp(18px, 4vw, 24px) 0',
             borderTop: i === 0 ? `0.5px solid var(--border2)` : 'none',
             borderBottom: `0.5px solid var(--border2)`,
-            display: 'grid',
-            gridTemplateColumns: '1fr 60px',
-            gap: 16,
           }}
         >
-          <div>
+          <div style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'baseline',
+            gap: 12,
+            flexWrap: 'wrap',
+            marginBottom: 8,
+          }}>
             <a
               href={project.link}
               target="_blank"
@@ -157,39 +172,38 @@ const Projects = () => (
                 color: 'var(--ink)',
                 textDecoration: 'none',
                 display: 'inline-block',
-                marginBottom: 8,
                 transition: 'opacity 0.15s ease',
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = '0.6'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = '1'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.6'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
             >
               {project.title} ↗
             </a>
 
-            <p style={{
-              fontFamily: mono,
-              fontSize: 11,
-              color: 'var(--ink2)',
-              lineHeight: 1.9,
-              marginBottom: 10,
-              maxWidth: 500,
-            }}>
-              {project.description}
-            </p>
-
-            <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: mono, fontSize: 10, color: 'var(--ink3)', letterSpacing: '0.05em' }}>
-                — {project.status}
-              </span>
-              <span style={{ fontFamily: mono, fontSize: 10, color: 'var(--ink3)', opacity: 0.7 }}>
-                {project.stack}
-              </span>
-            </div>
+            <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--ink3)' }}>
+              {project.year}
+            </span>
           </div>
 
-          <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--ink3)', textAlign: 'right', paddingTop: 4 }}>
-            {project.year}
-          </span>
+          <p style={{
+            fontFamily: mono,
+            fontSize: 11,
+            color: 'var(--ink2)',
+            lineHeight: 1.9,
+            marginBottom: 10,
+            maxWidth: 540,
+          }}>
+            {project.description}
+          </p>
+
+          <div style={{ display: 'flex', gap: '6px 12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <span style={{ fontFamily: mono, fontSize: 10, color: 'var(--ink3)', letterSpacing: '0.05em' }}>
+              — {project.status}
+            </span>
+            <span style={{ fontFamily: mono, fontSize: 10, color: 'var(--ink3)', opacity: 0.7 }}>
+              {project.stack}
+            </span>
+          </div>
         </div>
       ))}
     </div>
@@ -197,15 +211,15 @@ const Projects = () => (
     <div style={{
       display: 'flex',
       justifyContent: 'center',
-      gap: 52,
-      marginTop: 54,
+      gap: 'clamp(24px, 8vw, 52px)',
+      marginTop: 'clamp(36px, 8vw, 54px)',
       flexWrap: 'wrap',
     }}>
       {FOOTER_STATS.map(({ num, desc }) => (
         <div key={desc} style={{ textAlign: 'center' }}>
           <span style={{
             fontFamily: serif,
-            fontSize: 24,
+            fontSize: 'clamp(20px, 5vw, 24px)',
             fontStyle: 'italic',
             color: 'var(--ink)',
             display: 'block',
